@@ -36,7 +36,7 @@ A focused alternative to EMEET Studio, designed around everyday use of the PIXY 
 
 *Size comparison: total regular-file bytes inside the installed app bundles (PixyConsole 0.1.55 and EMEET Studio 2.0.9). CPU and memory usage depend on the enabled features and have not been comparatively benchmarked. Features and behavior are specific to the tested wired PIXY 4K.*
 
-## Compatibility and requirements
+## 🧩 Compatibility and requirements
 
 | Camera | USB VID:PID | Status |
 | --- | --- | --- |
