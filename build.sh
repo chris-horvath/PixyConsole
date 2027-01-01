@@ -41,7 +41,7 @@ cp "$archive" "$thirdparty/"
 printf 'libusb %s — LGPL-2.1-or-later\nUpstream source: %s\nSHA-256: %s\nThe unmodified corresponding source archive is included alongside this notice.\n' "$libusb_version" "$source_url" "$libusb_sha256" > "$thirdparty/NOTICE.txt"
 icons="build/PixyConsole.app/Contents/Resources/StatusIcons"
 mkdir -p "$icons"
-# Rebuild the complete icon set from three original SVGs.
+# Rebuild the complete icon set from four original SVGs.
 rm -f "$icons"/pixy_*.svg
 for name in standard standard_muted privacy; do
     test -s "Resources/StatusIcons/pixy_$name.svg"
@@ -53,7 +53,9 @@ grep -q '#0FE500' "$icons/pixy_standard.svg"
 grep -q '#E50004' "$icons/pixy_standard_muted.svg"
 sed 's/#0FE500/#00B7E5/g' "$icons/pixy_standard.svg" > "$icons/pixy_tracking.svg"
 cp "$icons/pixy_standard_muted.svg" "$icons/pixy_tracking_muted.svg"
-sed 's/#0FE500/#8E8E93/g' "$icons/pixy_standard.svg" > "$icons/pixy_unavailable.svg"
+# Use the supplied slashed camera artwork for disconnected or unavailable devices.
+test -s Resources/StatusIcons/pixy_not_connected.svg
+cp Resources/StatusIcons/pixy_not_connected.svg "$icons/pixy_unavailable.svg"
 # Light-mode accents target 4.5:1 against the panel reference background (#F7F7FA).
 for name in standard standard_muted tracking tracking_muted privacy unavailable; do
     sed -e 's/fill="white"/fill="#1C1C1E"/g' -e 's/#0FE500/#00842F/g' -e 's/#00B7E5/#0070DB/g' -e 's/#E50004/#E11820/g' -e 's/#8E8E93/#717177/g' "$icons/pixy_$name.svg" > "$icons/pixy_${name}_light.svg"
@@ -75,7 +77,7 @@ swiftc -target "$(uname -m)-apple-macosx14.0" -swift-version 5 -import-objc-head
 cat > build/PixyConsole.app/Contents/Info.plist <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>CFBundleExecutable</key><string>PixyConsole</string><key>CFBundleIdentifier</key><string>hu.krisztianhorvath.pixyconsole</string><key>CFBundleName</key><string>PixyConsole</string><key>CFBundleDisplayName</key><string>PixyConsole</string><key>CFBundleIconFile</key><string>PixyConsole.icns</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>0.1.55</string><key>CFBundleVersion</key><string>56</string><key>NSHumanReadableCopyright</key><string>© 2026–2027 Krisztián Horváth</string><key>NSCameraUsageDescription</key><string>Use the EMEET PIXY for local face tracking only when Software Tracking is enabled.</string><key>LSUIElement</key><true/><key>LSMinimumSystemVersion</key><string>14.0</string></dict></plist>
+<plist version="1.0"><dict><key>CFBundleExecutable</key><string>PixyConsole</string><key>CFBundleIdentifier</key><string>hu.krisztianhorvath.pixyconsole</string><key>CFBundleName</key><string>PixyConsole</string><key>CFBundleDisplayName</key><string>PixyConsole</string><key>CFBundleIconFile</key><string>PixyConsole.icns</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>0.1.56</string><key>CFBundleVersion</key><string>57</string><key>NSHumanReadableCopyright</key><string>© 2026–2027 Krisztián Horváth</string><key>NSCameraUsageDescription</key><string>Use the EMEET PIXY for local face tracking only when Software Tracking is enabled.</string><key>LSUIElement</key><true/><key>LSMinimumSystemVersion</key><string>14.0</string></dict></plist>
 PLIST
 # Preserve project and upstream license notices in the distributable app.
 cp LICENSE THIRD_PARTY_NOTICES.md build/PixyConsole.app/Contents/Resources/

@@ -7,7 +7,7 @@
   Camera control · Local face tracking · Saved framing · Audio and image settings
 </p>
 <p align="center">
-  <code>v0.1.55</code> &nbsp; <code>macOS 14+</code> &nbsp; <code>Apple Silicon tested</code> &nbsp; <code>4.1 MB</code>
+  <code>v0.1.56 (source)</code> &nbsp; <code>macOS 14+</code> &nbsp; <code>Apple Silicon tested</code> &nbsp; <code>4.1 MB</code>
 </p>
 
 <p align="center">
@@ -70,6 +70,12 @@ The app icon and status icon artwork are included in Resources. No external icon
 - AI Tracking remains available through the camera's gestures. The status icons reflect Standard, Tracking, Privacy, muted microphone and disconnected states, adapting to light and dark appearances with contrast-aware status colors. The muted microphone glyph is red in both Standard and Tracking modes.
 - Independent microphone mute/unmute using the macOS CoreAudio device mute property, when supported. In Standard/Standby, the verified LED turns red while muted and returns to green when unmuted. Software Tracking requests blue during active analysis and red while muted. Native AI Tracking (including lost-target status) and Privacy retain firmware-owned indicators. The microphone control is disabled in Privacy.
 - Native right-click menu for turning the camera on/off, muting/unmuting the microphone when on, starting/stopping Software Tracking, optional Start at login, About PixyConsole, and quitting.
+
+### Menu bar status icons
+
+![Menu bar status icons: Privacy (camera and microphone disabled), Standard (camera enabled, microphone unmuted), Tracking (AI or Software Tracking active), Muted (camera enabled, microphone muted), Disconnected (no supported camera detected).](Documentation/Artwork/icon_states.jpg)
+
+*The crossed-out camera icon is included in v0.1.56 source builds; the v0.1.55 beta DMG uses the previous unavailable icon.*
 
 ### Position and saved positions
 - On the verified PIXY 4K, hold the direction buttons to pan or tilt at 60°/s, with a controlled stop on release. Center and saved position recall use 100°/s. The experimental PIXY 2K uses finite UVC steps and its firmware's default speed instead.
