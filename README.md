@@ -73,7 +73,7 @@ The app icon and status icon artwork are included in Resources. No external icon
 
 ### Menu bar status icons
 
-![Menu bar status icons: Privacy (camera and microphone disabled), Standard (camera enabled, microphone unmuted), Tracking (AI or Software Tracking active), Muted (camera enabled, microphone muted), Disconnected (no supported camera detected).](Documentation/Artwork/icon_states.jpg)
+![Menu bar status icons: Privacy (camera and microphone disabled), Standard (camera enabled, microphone unmuted), Tracking (AI or Software Tracking active), Muted (camera enabled, microphone muted), Disconnected (no supported camera detected).](Documentation/Artwork/icon_states.png)
 
 ### Position and saved positions
 - On the verified PIXY 4K, hold the direction buttons to pan or tilt at 60°/s, with a controlled stop on release. Center and saved position recall use 100°/s. The experimental PIXY 2K uses finite UVC steps and its firmware's default speed instead.
