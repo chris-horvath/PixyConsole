@@ -119,7 +119,7 @@ Pan/tilt movement, modes, audio modes, image adjustments and selected video-form
 - All face detection and movement planning run locally on your Mac using Apple’s Vision framework, without cloud processing, audio capture or recording images. Privacy mode, native AI Tracking, disconnect, stale frames and quitting cancel movement.
 - The tracking algorithm was physically validated on Apple Silicon; the refined speed and settling policy were tested in the tracking prototype.
 
-## 🚧 Development status
+## 🛠️ Development status
 
 Source, required assets, documentation and build scripts are included. Development experiments, test recordings and compiled binaries are not included.
 
