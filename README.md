@@ -7,7 +7,7 @@
   Camera control · Local face tracking · Saved framing · Audio and image settings
 </p>
 <p align="center">
-  <code>v0.1.56 (source)</code> &nbsp; <code>macOS 14+</code> &nbsp; <code>Apple Silicon tested</code> &nbsp; <code>4.1 MB</code>
+  <code>v0.1.56</code> &nbsp; <code>macOS 14+</code> &nbsp; <code>Apple Silicon tested</code> &nbsp; <code>4.3 MB</code>
 </p>
 
 <p align="center">
@@ -27,14 +27,14 @@ PixyConsole is an independent, unofficial project. It is not affiliated with, en
 
 A focused alternative to EMEET Studio, designed around everyday use of the PIXY 4K.
 
-- **Tiny footprint.** Just **4.1 MB** installed, compared with **600 MB** for EMEET Studio 2.0.9 on the same Mac. That is about 0.7% of the original app's size.
+- **Tiny footprint.** Just **4.3 MB** installed, compared with **600 MB** for EMEET Studio 2.0.9 on the same Mac. That is about 0.7% of the original app's size.
 - **Resource-conscious by design.** Uses native macOS frameworks and does not continuously capture or process video in the background. Software Tracking starts only when enabled.
 - **Better low-light face tracking.** Software Tracking uses Apple’s Vision framework locally on your Mac to follow faces when the camera's built-in AI Tracking struggles, with a trade-off in movement precision.
 - **Visible microphone mute.** The physical LED turns red when muted in Standard or Software Tracking mode and returns to the appropriate green or blue status when unmuted. Native AI Tracking and Privacy retain their firmware-owned indicators.
 - **Your preferred startup framing.** Save a custom pan, tilt and supported zoom as the Startup position, automatically recalled when the camera is ready. The physical center position remains independently accessible.
 - **Fewer steps for everyday adjustments.** A compact menu bar panel, native right-click shortcuts, one-click position recall, automatic selection of the highest available frame rate and clear zoom availability eliminate the need to open a full settings window.
 
-*Size comparison: total regular-file bytes inside the installed app bundles (PixyConsole 0.1.55 and EMEET Studio 2.0.9). CPU and memory usage depend on the enabled features and have not been comparatively benchmarked. Features and behavior are specific to the tested wired PIXY 4K.*
+*Size comparison: total regular-file bytes inside the installed app bundles (PixyConsole 0.1.56 and EMEET Studio 2.0.9). CPU and memory usage depend on the enabled features and have not been comparatively benchmarked. Features and behavior are specific to the tested wired PIXY 4K.*
 
 ## 🧩 Compatibility and requirements
 
@@ -74,8 +74,6 @@ The app icon and status icon artwork are included in Resources. No external icon
 ### Menu bar status icons
 
 ![Menu bar status icons: Privacy (camera and microphone disabled), Standard (camera enabled, microphone unmuted), Tracking (AI or Software Tracking active), Muted (camera enabled, microphone muted), Disconnected (no supported camera detected).](Documentation/Artwork/icon_states.jpg)
-
-*The crossed-out camera icon is included in v0.1.56 source builds; the v0.1.55 beta DMG uses the previous unavailable icon.*
 
 ### Position and saved positions
 - On the verified PIXY 4K, hold the direction buttons to pan or tilt at 60°/s, with a controlled stop on release. Center and saved position recall use 100°/s. The experimental PIXY 2K uses finite UVC steps and its firmware's default speed instead.
