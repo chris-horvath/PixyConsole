@@ -23,7 +23,7 @@
 
 PixyConsole is an independent, unofficial project. It is not affiliated with, endorsed by or sponsored by EMEET. EMEET and PIXY identify the compatible camera.
 
-## Why PixyConsole?
+## 💡 Why PixyConsole?
 
 A focused alternative to EMEET Studio, designed around everyday use of the PIXY 4K.
 
