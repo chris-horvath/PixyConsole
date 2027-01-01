@@ -1367,7 +1367,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             .font: NSFont.systemFont(ofSize:NSFont.smallSystemFontSize),
             .foregroundColor: NSColor.labelColor, .paragraphStyle: paragraph
         ]
-        let credits = NSMutableAttributedString(string:"Created by Krisztián Horváth\nMIT License\n",attributes:attributes)
+        let credits = NSMutableAttributedString(string:"Created by Krisztian Horvath\nMIT License\n",attributes:attributes)
         var link = attributes
         link[.link] = URL(string:"https://github.com/chris-horvath/PixyConsole")!
         credits.append(NSAttributedString(string:"View on GitHub",attributes:link))
