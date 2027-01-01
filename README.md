@@ -29,7 +29,7 @@ A focused alternative to EMEET Studio, designed around everyday use of the PIXY 
 
 - **Tiny footprint.** Just **4.3 MB** installed, compared with **600 MB** for EMEET Studio 2.0.9 on the same Mac. That is about 0.7% of the original app's size.
 - **Resource-conscious by design.** Uses native macOS frameworks and does not continuously capture or process video in the background. Software Tracking starts only when enabled.
-- **Better low-light face tracking.** Software Tracking uses Apple’s Vision framework locally on your Mac to follow faces when the camera's built-in AI Tracking struggles, with a trade-off in movement precision.
+- **Better low-light face tracking.** Software Tracking uses Apple’s Vision framework locally on your Mac to follow faces when the camera's built-in AI Tracking struggles.
 - **Visible microphone mute.** The physical LED turns red when muted in Standard or Software Tracking mode and returns to the appropriate green or blue status when unmuted. Native AI Tracking and Privacy retain their firmware-owned indicators.
 - **Your preferred startup framing.** Save a custom pan, tilt and supported zoom as the Startup position, automatically recalled when the camera is ready. The physical center position remains independently accessible.
 - **Fewer steps for everyday adjustments.** A compact menu bar panel, native right-click shortcuts, one-click position recall, automatic selection of the highest available frame rate and clear zoom availability eliminate the need to open a full settings window.
@@ -111,7 +111,7 @@ Pan/tilt movement, modes, audio modes, image adjustments and selected video-form
 
 ## 🎯 Software Tracking
 
-**Software Tracking** is currently available only for the verified PIXY 4K. It is a host-side alternative to the camera's built-in **AI Tracking**. Apple Vision detects faces on the Mac and follows the subject with the physical PIXY gimbal, including in lighting where the built-in tracker may struggle, with a trade-off in movement precision.
+**Software Tracking** is currently available only for the verified PIXY 4K. It is a host-side alternative to the camera's built-in **AI Tracking**. Apple Vision detects faces on the Mac and follows the subject with the physical PIXY gimbal, including in lighting where the built-in tracker may struggle.
 
 - Enable the switch in the Software Tracking section or the native context menu; it is off by default. Allow camera access when macOS asks. Disable the camera's AI Tracking gesture first.
 - The owner-validated tracking algorithm (prototype 0.1.18) uses natural face framing, distance-based responsiveness, an eased pan/tilt curve, a stationary dead zone, bounded recovery at the frame edge and natural completion of short, slow moves.
