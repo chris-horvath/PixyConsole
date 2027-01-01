@@ -1,0 +1,25 @@
+# macOS and IDE metadata
+.DS_Store
+*.xcuserstate
+xcuserdata/
+
+# Build outputs
+/build/
+/.build/
+/DerivedData/
+*.app
+*.dSYM
+*.o
+__pycache__/
+*.pyc
+
+# Local research and exploratory hardware probes
+/Research/
+
+# Local configuration and signing material
+.env
+.env.*
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.pfx
