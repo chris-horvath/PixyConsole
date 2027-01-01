@@ -7,7 +7,7 @@
   Camera control · Local face tracking · Saved framing · Audio and image settings
 </p>
 <p align="center">
-  <code>v0.1.56</code> &nbsp; <code>macOS 14+</code> &nbsp; <code>Apple Silicon tested</code> &nbsp; <code>4.3 MB</code>
+  <code>v0.1.57</code> &nbsp; <code>macOS 14+</code> &nbsp; <code>Apple Silicon tested</code> &nbsp; <code>4.3 MB</code>
 </p>
 
 <p align="center">
@@ -30,11 +30,11 @@ A focused alternative to EMEET Studio, designed around everyday use of the PIXY 
 - **Tiny footprint.** Just **4.3 MB** installed, compared with **600 MB** for EMEET Studio 2.0.9 on the same Mac. That is about 0.7% of the original app's size.
 - **Resource-conscious by design.** Uses native macOS frameworks and does not continuously capture or process video in the background. Software Tracking starts only when enabled.
 - **Better low-light face tracking.** Software Tracking uses Apple’s Vision framework locally on your Mac to follow faces when the camera's built-in AI Tracking struggles.
-- **Visible microphone mute.** The physical LED turns red when muted in Standard or Software Tracking mode and returns to the appropriate green or blue status when unmuted. Native AI Tracking and Privacy retain their firmware-owned indicators.
+- **Visible microphone mute.** The physical LED is red when muted in Standard mode, and alternates red and blue when muted during AI or Software Tracking. The menu bar icon shows both states at a glance.
 - **Your preferred startup framing.** Save a custom pan, tilt and supported zoom as the Startup position, automatically recalled when the camera is ready. The physical center position remains independently accessible.
 - **Fewer steps for everyday adjustments.** A compact menu bar panel, native right-click shortcuts, one-click position recall, automatic selection of the highest available frame rate and clear zoom availability eliminate the need to open a full settings window.
 
-*Size comparison: total regular-file bytes inside the installed app bundles (PixyConsole 0.1.56 and EMEET Studio 2.0.9). CPU and memory usage depend on the enabled features and have not been comparatively benchmarked. Features and behavior are specific to the tested wired PIXY 4K.*
+*Size comparison: total regular-file bytes inside the installed app bundles (PixyConsole 0.1.57 and EMEET Studio 2.0.9). CPU and memory usage depend on the enabled features and have not been comparatively benchmarked. Features and behavior are specific to the tested wired PIXY 4K.*
 
 ## 🧩 Compatibility and requirements
 
@@ -67,13 +67,13 @@ The app icon and status icon artwork are included in Resources. No external icon
 
 ### Camera and microphone
 - A camera power switch toggles Standard and Privacy modes. On the verified PIXY 4K, turning the camera off first attempts to return it to center; Privacy is requested even if centering fails. The experimental PIXY 2K requests Privacy without the extra centering move.
-- AI Tracking remains available through the camera's gestures. The status icons reflect Standard, Tracking, Privacy, muted microphone and disconnected states, adapting to light and dark appearances with contrast-aware status colors. The muted microphone glyph is red in both Standard and Tracking modes.
-- Independent microphone mute/unmute using the macOS CoreAudio device mute property, when supported. In Standard/Standby, the verified LED turns red while muted and returns to green when unmuted. Software Tracking requests blue during active analysis and red while muted. Native AI Tracking (including lost-target status) and Privacy retain firmware-owned indicators. The microphone control is disabled in Privacy.
+- AI Tracking remains available through the camera's gestures. The status icons reflect Standard, Tracking, Privacy, muted microphone and disconnected states, adapting to light and dark appearances with contrast-aware status colors. The muted microphone glyph stays red; the camera face accent is red in Standard and blue in Tracking mode.
+- Independent microphone mute/unmute using the macOS CoreAudio device mute property, when supported. In Standard/Standby, the verified LED turns red while muted and returns to green when unmuted. While AI or Software Tracking is active and the microphone is muted, the LED alternates red and blue (target: one change per second); the native AI Tracking entry and exit cues have priority. Unmuted AI Tracking and Privacy otherwise retain their firmware-owned indicators. The microphone control is disabled in Privacy.
 - Native right-click menu for turning the camera on/off, muting/unmuting the microphone when on, starting/stopping Software Tracking, optional Start at login, About PixyConsole, and quitting.
 
 ### Menu bar status icons
 
-![Menu bar status icons: Privacy (camera and microphone disabled), Standard (camera enabled, microphone unmuted), Tracking (AI or Software Tracking active), Muted (camera enabled, microphone muted), Disconnected (no supported camera detected).](Documentation/Artwork/icon_states-retina.png)
+![Menu bar status icons: Privacy (camera and microphone disabled), Standard (camera enabled, microphone unmuted), Tracking (AI or Software Tracking active), Muted (camera enabled, microphone muted), Tracking + Muted (tracking active, microphone muted), Disconnected (no supported camera detected).](Documentation/Artwork/icon_states-v057.png)
 
 ### Position and saved positions
 - On the verified PIXY 4K, hold the direction buttons to pan or tilt at 60°/s, with a controlled stop on release. Center and saved position recall use 100°/s. The experimental PIXY 2K uses finite UVC steps and its firmware's default speed instead.
@@ -118,7 +118,7 @@ Pan/tilt movement, modes, audio modes, image adjustments and selected video-form
 - **Responsiveness:** while Software Tracking is enabled, adjust the size of the tracking zones, from relaxed to responsive. The default is 50%; your adjustment is saved locally.
 - Manual position, zoom, saved-position recall and device-setting controls are disabled while Software Tracking is active. Turn it off to resume manual adjustments. Camera power and microphone mute remain available.
 - Software Tracking uses only the wired PIXY’s raw video feed. Close any other app already using the physical camera if capture is unavailable.
-- Software Tracking requests a steady blue LED during active analysis, with red taking priority when muted and green restored on stop. Native AI Tracking and Privacy retain firmware-owned LEDs. Alternating blue/green was tested but rejected because sharing the device command queue caused irregular timing; smooth motor control takes priority.
+- Software Tracking requests steady blue during active analysis, alternating red and blue while muted. On stop, the LED returns to red if muted or green otherwise. LED changes are best-effort, with smooth motor control taking priority. Privacy retains its firmware-owned indicator; muted native AI Tracking temporarily overrides the native subject-loss color.
 - Tracking motor directions account for the firmware's confirmed horizontal and vertical flip states. If those states change externally or auto-rotate is enabled, tracking stops or refuses to start rather than moving in the wrong direction.
 - All face detection and movement planning run locally on your Mac using Apple’s Vision framework, without cloud processing, audio capture or recording images. Privacy mode, native AI Tracking, disconnect, stale frames and quitting cancel movement.
 - The tracking algorithm was physically validated on Apple Silicon; the refined speed and settling policy were tested in the tracking prototype.

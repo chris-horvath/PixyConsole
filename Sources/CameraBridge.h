@@ -11,7 +11,7 @@ const char *pc_error(void);
 int pc_mic(int requested);
 // Confirmed red/green LED states; only Standard or Standby.
 int pc_mic_led_set(int red, int expectedMode);
-// Discrete color: 0 green, 1 red, 2 blue. Only Standard or Standby.
+// Discrete color: 0 green, 1 red, 2 blue. Native tracking: red/blue only; never Privacy.
 int pc_status_led_set(int color, int expectedMode);
 
 int pc_jog_begin(int axis,int direction);

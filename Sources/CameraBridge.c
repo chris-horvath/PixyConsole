@@ -180,7 +180,7 @@ int pc_mode(int requested){
 }
 
 // Wired PIXY 4K: the firmware exposes a discrete LED report. Only the
-// owner-verified red, green and blue flags; never override native Tracking or Privacy.
+// owner-verified discrete colors; native Tracking accepts only red/blue in the local trial. Never write in Privacy.
 typedef struct { uint8_t input[32]; int acknowledged; } MicLEDReply;
 static void micLEDReply(void *context,IOReturn result,void *sender,IOHIDReportType type,uint32_t reportID,uint8_t *report,CFIndex n){
  MicLEDReply*r=context;
@@ -188,7 +188,7 @@ static void micLEDReply(void *context,IOReturn result,void *sender,IOHIDReportTy
 }
 int pc_status_led_set(int color,int expectedMode){
  if(PID!=PID4K)return fail("Custom status LED not verified for this model",0);
- if(color<0||color>2||(expectedMode!=0&&expectedMode!=3))return fail("Invalid status LED state",expectedMode);
+ if(color<0||color>2||(expectedMode!=0&&expectedMode!=3&&!(expectedMode==1&&color!=0)))return fail("Invalid status LED state",expectedMode);
  if(pc_mode(-1)!=expectedMode)return fail("Camera mode changed; LED skipped",0);
  IOHIDManagerRef mgr=IOHIDManagerCreate(NULL,kIOHIDOptionsTypeNone);
  int vid=VID,pid=PID;CFNumberRef v=CFNumberCreate(NULL,kCFNumberIntType,&vid),p=CFNumberCreate(NULL,kCFNumberIntType,&pid);

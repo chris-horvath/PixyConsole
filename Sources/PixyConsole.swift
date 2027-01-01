@@ -385,6 +385,25 @@ final class CameraModel: ObservableObject {
             if !softwareTracker.tryHardwarePoll(work) { polling=false }
         } else { queue.async(execute:work) }
     }
+    // Extra timer ticks do not perform USB work unless an alternate color is
+    // actually due. The existing camera-mode/mic polls remain authoritative.
+    func pollTrackingIndicator() {
+        guard cameraPID == 0x00c0, connected, mic == 1,
+              mode == 1 || softwareTrackingActive, !busy, !jogging, !polling else { return }
+        polling = true
+        let work = { [weak self] in
+            guard let self else { return }
+            if self.microphoneIndicator.alternationDue() {
+                let actual = Int(pc_mode(-1))
+                let micState = actual >= 0 ? Int(pc_mic(-1)) : -1
+                self.syncMicrophoneIndicator(mode: actual, mic: micState)
+            }
+            DispatchQueue.main.async { self.polling = false }
+        }
+        if softwareTrackingActive {
+            if !softwareTracker.tryHardwarePoll(work) { polling = false }
+        } else { queue.async(execute: work) }
+    }
     func pollState() {
         guard !busy, !jogging, !polling else { return }
         polling = true
@@ -1292,6 +1311,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var subscriptions = Set<AnyCancellable>()
     private var pollTimer: Timer?
     private var statusTimer: Timer?
+    private var trackingIndicatorTimer: Timer?
     private var outsideGlobalMonitor: Any?
     private var outsideLocalMonitor: Any?
 
@@ -1329,6 +1349,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let fastStatus = Timer(timeInterval:0.75,repeats:true) { [weak self] _ in self?.model.pollStatus() }
         fastStatus.tolerance=0.07
         statusTimer=fastStatus; RunLoop.main.add(fastStatus,forMode:.common)
+        let indicatorTick = Timer(timeInterval:0.20,repeats:true) { [weak self] _ in self?.model.pollTrackingIndicator() }
+        indicatorTick.tolerance=0.03
+        trackingIndicatorTimer=indicatorTick; RunLoop.main.add(indicatorTick,forMode:.common)
     }
     @objc func quickCameraOff() { model.setCameraPower(false) }
     @objc func quickCameraOn() { model.setCameraPower(true) }
@@ -1465,7 +1488,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         if let monitor=outsideLocalMonitor { NSEvent.removeMonitor(monitor); outsideLocalMonitor=nil }
     }
     func popoverWillClose(_ notification: Notification) { stopOutsideClickMonitoring(); model.endJog(); model.cancelDefaultEdit() }
-    func applicationWillTerminate(_ notification: Notification) { stopOutsideClickMonitoring(); pollTimer?.invalidate(); statusTimer?.invalidate(); model.stopForQuit() }
+    func applicationWillTerminate(_ notification: Notification) { stopOutsideClickMonitoring(); pollTimer?.invalidate(); statusTimer?.invalidate(); trackingIndicatorTimer?.invalidate(); model.stopForQuit() }
     private func resizePopover() {
         guard let view = popover.contentViewController?.view else { return }
         view.layoutSubtreeIfNeeded()

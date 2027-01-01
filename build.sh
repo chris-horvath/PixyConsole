@@ -47,12 +47,15 @@ for name in standard standard_muted privacy; do
     test -s "Resources/StatusIcons/pixy_$name.svg"
     cp "Resources/StatusIcons/pixy_$name.svg" "$icons/"
 done
-# Tracking uses the blue face accent when unmuted; the supplied muted
-# artwork is red in both modes, matching the physical mute LED priority.
+# Tracking uses the blue face accent even when muted; the microphone glyph
+# stays red to distinguish the combined state.
 grep -q '#0FE500' "$icons/pixy_standard.svg"
 grep -q '#E50004' "$icons/pixy_standard_muted.svg"
 sed 's/#0FE500/#039EFE/g' "$icons/pixy_standard.svg" > "$icons/pixy_tracking.svg"
-cp "$icons/pixy_standard_muted.svg" "$icons/pixy_tracking_muted.svg"
+# Only recolor the mouth path; retain both red microphone shapes.
+sed '/<path d="M10\.5 15C/ s/#E50004/#039EFE/' "$icons/pixy_standard_muted.svg" > "$icons/pixy_tracking_muted.svg"
+grep -q '#039EFE' "$icons/pixy_tracking_muted.svg"
+grep -q '#E50004' "$icons/pixy_tracking_muted.svg"
 # Use the supplied slashed camera artwork for disconnected or unavailable devices.
 test -s Resources/StatusIcons/pixy_not_connected.svg
 cp Resources/StatusIcons/pixy_not_connected.svg "$icons/pixy_unavailable.svg"
@@ -77,7 +80,7 @@ swiftc -target "$(uname -m)-apple-macosx14.0" -swift-version 5 -import-objc-head
 cat > build/PixyConsole.app/Contents/Info.plist <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>CFBundleExecutable</key><string>PixyConsole</string><key>CFBundleIdentifier</key><string>hu.krisztianhorvath.pixyconsole</string><key>CFBundleName</key><string>PixyConsole</string><key>CFBundleDisplayName</key><string>PixyConsole</string><key>CFBundleIconFile</key><string>PixyConsole.icns</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>0.1.56</string><key>CFBundleVersion</key><string>57</string><key>NSHumanReadableCopyright</key><string>© 2026–2027 Krisztián Horváth</string><key>NSCameraUsageDescription</key><string>Use the EMEET PIXY for local face tracking only when Software Tracking is enabled.</string><key>LSUIElement</key><true/><key>LSMinimumSystemVersion</key><string>14.0</string></dict></plist>
+<plist version="1.0"><dict><key>CFBundleExecutable</key><string>PixyConsole</string><key>CFBundleIdentifier</key><string>hu.krisztianhorvath.pixyconsole</string><key>CFBundleName</key><string>PixyConsole</string><key>CFBundleDisplayName</key><string>PixyConsole</string><key>CFBundleIconFile</key><string>PixyConsole.icns</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>0.1.57</string><key>CFBundleVersion</key><string>58</string><key>NSHumanReadableCopyright</key><string>© 2026–2027 Krisztián Horváth</string><key>NSCameraUsageDescription</key><string>Use the EMEET PIXY for local face tracking only when Software Tracking is enabled.</string><key>LSUIElement</key><true/><key>LSMinimumSystemVersion</key><string>14.0</string></dict></plist>
 PLIST
 # Preserve project and upstream license notices in the distributable app.
 cp LICENSE THIRD_PARTY_NOTICES.md build/PixyConsole.app/Contents/Resources/
