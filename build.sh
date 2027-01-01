@@ -51,14 +51,14 @@ done
 # artwork is red in both modes, matching the physical mute LED priority.
 grep -q '#0FE500' "$icons/pixy_standard.svg"
 grep -q '#E50004' "$icons/pixy_standard_muted.svg"
-sed 's/#0FE500/#00B7E5/g' "$icons/pixy_standard.svg" > "$icons/pixy_tracking.svg"
+sed 's/#0FE500/#039EFE/g' "$icons/pixy_standard.svg" > "$icons/pixy_tracking.svg"
 cp "$icons/pixy_standard_muted.svg" "$icons/pixy_tracking_muted.svg"
 # Use the supplied slashed camera artwork for disconnected or unavailable devices.
 test -s Resources/StatusIcons/pixy_not_connected.svg
 cp Resources/StatusIcons/pixy_not_connected.svg "$icons/pixy_unavailable.svg"
 # Light-mode accents target 4.5:1 against the panel reference background (#F7F7FA).
 for name in standard standard_muted tracking tracking_muted privacy unavailable; do
-    sed -e 's/fill="white"/fill="#1C1C1E"/g' -e 's/#0FE500/#00842F/g' -e 's/#00B7E5/#0070DB/g' -e 's/#E50004/#E11820/g' -e 's/#8E8E93/#717177/g' "$icons/pixy_$name.svg" > "$icons/pixy_${name}_light.svg"
+    sed -e 's/fill="white"/fill="#1C1C1E"/g' -e 's/#0FE500/#00842F/g' -e 's/#039EFE/#0276BE/g' -e 's/#E50004/#E11820/g' -e 's/#8E8E93/#717177/g' "$icons/pixy_$name.svg" > "$icons/pixy_${name}_light.svg"
 done
 # Preserve the supplied app artwork and generate a native multi-resolution icon.
 iconset="build/PixyConsole.iconset"
